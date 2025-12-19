@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Nehaa ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0b001a;color:#fff;overflow:hidden;height:100vh; transition: background 1s ease, color 0.8s ease;}
+
+body.room-lit { background: #fdf2f8; color: #4a0040; }
+
+/* PAGE 1 DECORATION */
+#page1 { background: linear-gradient(135deg, #fff0f6 0%, #ffe6f0 50%, #f3e5f5 100%); color: #3a0030; overflow: hidden; }
+.heart { position: absolute; color: #ff5fa2; font-size: 20px; pointer-events: none; z-index: 1; animation: floatHeart 6s linear infinite; opacity: 0; }
+@keyframes floatHeart {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.hero { position: relative; text-align: center; max-width: 800px; padding: 60px 40px; z-index: 10; background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.5); box-shadow: 0 20px 40px rgba(255, 105, 180, 0.15); }
+h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(90deg, #6a003f, #ff5fa2, #6a003f); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 4s linear infinite; }
+@keyframes shine { to { background-position: 200% center; } }
+
+/* BUTTONS */
+button{margin-top:25px;padding:15px 45px;border-radius:999px;border:none;background:linear-gradient(135deg,#ff5fa2,#ff9ad5);font-size:1.1rem;font-weight:500;cursor:pointer;color:#fff;box-shadow:0 10px 25px rgba(255,105,180,0.4);transition:0.3s;z-index:10}
+button:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(255,105,180,0.6)}
+
+/* CAKE & LIGHTS */
+section{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1.2s ease,transform 1.2s ease;text-align:center;padding:20px}
+.hidden{opacity:0;pointer-events:none;transform:translateY(-40px)}
+#flashOverlay { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 1000; }
+.lights-container { display: flex; gap: 25px; margin-bottom: 50px; justify-content: center; position: relative; z-index: 5; }
+.bulb { width: 26px; height: 26px; border-radius: 50%; background: #333; transition: 0.3s; }
+.bulb.on { background: #ffd86b; box-shadow: 0 0 25px #ffd86b, 0 0 50px rgba(255, 216, 107, 0.6); }
+
+.cake-container { position: relative; display: none; margin-top: 80px; cursor: pointer; width: 200px; }
+.cake { width: 200px; height: 110px; background: #f48fb1; border-radius: 10px 10px 20px 20px; box-shadow: 0 10px 0 #e91e63; position: relative; z-index: 1; }
+.cake::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 35px; background: #fff; border-radius: 10px 10px 15px 15px; }
+.candles-row { position: absolute; top: -35px; left: 0; width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 20px; z-index: 2; pointer-events: none; }
+.candle { width: 8px; height: 40px; background: linear-gradient(#ffeb3b, #ff9800); border-radius: 4px; position: relative; }
+.flame { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 14px; height: 20px; background: #ff5722; border-radius: 50% 50% 20% 20%; box-shadow: 0 0 15px #ff5722; animation: flicker 0.6s infinite alternate; }
+
+/* SMOKE */
+.smoke-container { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 20px; height: 40px; pointer-events: none; }
+.smoke { position: absolute; bottom: 0; left: 50%; width: 8px; height: 8px; background: #333; border-radius: 50%; filter: blur(3px); opacity: 0; }
+.smoke-run { animation: smokeRise 2.5s ease-out forwards; }
+@keyframes smokeRise { 0% { transform: translate(-50%, 0) scale(1); opacity: 0.7; } 100% { transform: translate(-50%, -80px) scale(3.5); opacity: 0; } }
+@keyframes flicker { from { opacity: 0.8; transform: translateX(-50%) scale(1); } to { opacity: 1; transform: translateX(-50%) scale(1.1); } }
+
+/* FIREWORKS */
+.particle { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 999; animation: bigExplode 0.8s ease-out forwards; }
+@keyframes bigExplode { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
+
+/* UPDATED LETTER STYLING */
+.letter-box {
+    width: 90%; max-width: 600px; max-height: 80vh; 
+    background: #fff; color: #333; border-radius: 25px; 
+    padding: 50px 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    overflow-y: auto; text-align: left; position: relative;
+}
+.letter-box h2 { font-family: 'Dancing Script', cursive; color: #ff5fa2; font-size: 2.5rem; margin-bottom: 25px; }
+.letter-content p { line-height: 1.8; font-size: 1.1rem; color: #444; margin-bottom: 20px; }
+.signature { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #ff5fa2; text-align: right; margin-top: 30px; }
+
+/* Custom Scrollbar for Letter */
+.letter-box::-webkit-scrollbar { width: 6px; }
+.letter-box::-webkit-scrollbar-thumb { background: #ffd1e8; border-radius: 10px; }
+.mem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;                /* more space between pics */
+    width: 95%;
+    max-width: 700px;         /* ⬅️ allow grid to grow */
+    margin-bottom: 40px;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 30px;  /* ⬅️ thicker polaroid border */
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    transform: rotate(var(--r));
+    transition: 0.3s;
+}
+
+.polaroid:nth-child(odd) { --r: -3deg; }
+.polaroid:nth-child(even) { --r: 3deg; }
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.07);
+    z-index: 20;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 220px;          /* taller frame */
+    object-fit: contain;   /* ⬅️ zooms OUT instead of cropping */
+    background: #f9f9f9;    /* fills empty space nicely */
+    border: 1px solid #eee;
+}
+
+
+.caption {
+    font-family: 'Dancing Script', cursive;
+    color: #333;
+    font-size: 1.1rem;        /* ⬅️ bigger caption */
+    margin-top: 12px;
+    text-align: center;
+}
+
+#page3 {
+  overflow-y: auto;      /* allow scrolling */
+  justify-content: flex-start;  /* start from top */
+  padding-top: 40px;
+}
+
+</style>
+</head>
+<body>
+
+<div id="flashOverlay"></div>
+<div id="heartCanvas"></div>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/02/audio_3f1aaf31c2.mp3" type="audio/mpeg">
+</audio>
+
+<section id="page1">
+  <div class="hero">
+    <p>A very special day for a very special person...</p>
+    <h1 class="title">Happy Birthday, <span>Nehaa</span> ✨</h1>
+    <p>You make every single day feel like a celebration. 💖</p>
+    <button onclick="start()">Step into the Magic ✨</button>
+  </div>
+</section>
+
+<section id="page2" class="hidden">
+  <div class="lights-container" id="lights">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+  <h1 id="lightHeader">It's a bit dark in here...</h1>
+  <button onclick="turnOnLights()" id="lightBtn">Light up the Room 💡</button>
+  <p id="wishText" style="opacity:0; margin: 20px 0;">Now, make a secret wish... 💖</p>
+  <button id="wishBtn" onclick="startWish()" style="display:none">Make a Wish 🥰</button>
+  
+  <div class="cake-container" id="cakeContainer" onclick="blowOut()">
+    <div class="candles-row">
+      <div class="candle"><div class="flame"></div><div class="smoke-container"><div class="smoke"></div><div class="smoke"></div></div></div>
+      <div class="candle"><div class="flame"></div><div class="smoke-container"><div class="smoke"></div><div class="smoke"></div></div></div>
+      <div class="candle"><div class="flame"></div><div class="smoke-container"><div class="smoke"></div><div class="smoke"></div></div></div>
+    </div>
+    <div class="cake"></div>
+    <p id="cakeTip" style="font-size: 0.8rem; margin-top: 15px; color: #ff5fa2;">(Gently tap to blow out the candles!)</p>
+  </div>
+  <button onclick="go(2,3)" id="memBtn" style="display:none">Our Memories 📸</button>
+</section>
+
+<section id="page3" class="hidden">
+  <h1 style="margin-bottom: 20px; font-family: 'Playfair Display', serif;">Our Moments 📸</h1>
+  
+  <div class="mem-grid">
+    <div class="polaroid">
+      <img src="beginning.jpg" alt="Memory 1">
+      <div class="caption">The Beginning ✨</div>
+    </div>
+
+    <div class="polaroid">
+      <img src="smile.jpg" alt="Memory 2">
+      <div class="caption">That Smile! 😍</div>
+    </div>
+
+    <div class="polaroid">
+      <img src="joy.jpg" alt="Memory 3">
+      <div class="caption">Pure Joy 🌸</div>
+    </div>
+
+    <div class="polaroid">
+      <img src="end.jpg" alt="Memory 4">
+      <div class="caption">Forever to go... ❤️</div>
+    </div>
+  </div>
+
+  <button onclick="go(3,4)">Read My Letter 💌</button>
+</section>
+
+
+<section id="page4" class="hidden">
+  <div class="letter-box">
+    <h2>Dearest Nehaa,</h2>
+    <div class="letter-content">
+      <p>Today isn’t just another day, it's all about celebrating you, the amazing person you are. Watching you grow, laugh, and take on life is honestly one of the best parts of my life.</p>
+      
+      <p>You have this magical way of making everything around you brighter. Whether it's your smile that seems to light up the room or the kindness you show to everyone, you truly are a gift to this world, and to me, especially.</p>
+      
+      <p>I hope this year brings you as much joy as you give to everyone around you. May your dreams soar, your heart stay full, and may we keep making more amazing memories together.</p>
+      
+      <p>Happy Birthday, Nehaa. You deserve the entire universe and more. ❤️</p>
+      
+      <div class="signature">With all my love, <br> Forever Yours.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const bgm=document.getElementById('bgm');
+const flash=document.getElementById('flashOverlay');
+const lights=document.getElementById('lights');
+const lightBtn=document.getElementById('lightBtn');
+const wishBtn=document.getElementById('wishBtn');
+const cakeContainer=document.getElementById('cakeContainer');
+const memBtn=document.getElementById('memBtn');
+const wishText=document.getElementById('wishText');
+
+function spawnHearts() {
+    const container = document.getElementById('heartCanvas');
+    setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.innerHTML = ['❤️','💖','✨','🌸'][Math.floor(Math.random()*4)];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        container.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 400);
+}
+spawnHearts();
+
+function start(){
+  bgm.volume=0.4;
+  bgm.play().catch(() => {});
+  go(1,2);
+}
+
+function triggerFlash(isFinal) {
+    flash.style.transition = "none";
+    flash.style.opacity = "0.4"; 
+    setTimeout(() => {
+        if (isFinal) {
+            document.body.classList.add('room-lit');
+            flash.style.transition = "opacity 0.8s ease-out";
+            flash.style.opacity = "0";
+        } else {
+            flash.style.transition = "opacity 0.3s ease-out";
+            flash.style.opacity = "0";
+        }
+    }, 50);
+}
+
+function createFirework(x, y) {
+    const colors = ['#ffd86b', '#ff5fa2', '#ffffff', '#00e5ff', '#ffeb3b'];
+    for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = x + 'px'; p.style.top = y + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 60 + Math.random() * 100;
+        p.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+    }
+}
+
+function turnOnLights(){
+  lightBtn.style.display='none';
+  document.getElementById('lightHeader').textContent = "Happy Birthday, Nehaa! ✨";
+  const bulbs = lights.querySelectorAll('.bulb');
+  bulbs.forEach((bulb, i) => {
+    setTimeout(() => {
+      bulb.classList.add('on');
+      const isFinal = (i === bulbs.length - 1);
+      triggerFlash(isFinal); 
+      const rect = bulb.getBoundingClientRect();
+      createFirework(rect.left + rect.width/2, rect.top + rect.height/2);
+      if(isFinal) {
+        setTimeout(() => {
+          wishText.style.opacity = '1';
+          wishBtn.style.display = 'inline-block';
+        }, 800);
+      }
+    }, i * 500);
+  });
+}
+
+function startWish(){
+  wishBtn.style.display='none';
+  wishText.textContent = "Close your eyes... 🌟";
+  setTimeout(() => {
+    wishText.textContent = "The world is brighter with you!";
+    cakeContainer.style.display = 'block';
+    memBtn.style.display = 'inline-block';
+  }, 2500);
+}
+
+function blowOut(){
+  const flames = document.querySelectorAll('.flame');
+  const smokes = document.querySelectorAll('.smoke');
+  flames.forEach(f => f.style.display = 'none');
+  smokes.forEach(s => s.classList.add('smoke-run'));
+  document.getElementById('cakeTip').textContent = "You're amazing! ❤️";
+}
+
+function go(f,t){
+  document.getElementById('page'+f).classList.add('hidden');
+  document.getElementById('page'+t).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
